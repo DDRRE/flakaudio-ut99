@@ -21,14 +21,15 @@ If you run a casual or permissive ACE server and want FlakAudio players to
 keep their chosen full acoustics quality (ULTRA / LUDICROUS) instead of forced
 Competitive mode, pick EITHER option below:
 
-Option 1 - Zero-download ServerName tag (easiest, no client downloads):
+Option 1 - Zero-download ServerName keyword (easiest, no client downloads):
   In your server's UnrealTournament.ini under [Engine.GameReplicationInfo],
-  add [FlakFull] anywhere in ServerName (case-insensitive), for example:
+  include FlakAudio anywhere in ServerName (case-insensitive, any delimiter),
+  for example:
 
     [Engine.GameReplicationInfo]
-    ServerName=My UT99 Server [FlakFull]
+    ServerName=My UT99 Server | FlakAudio
 
-  FlakAudio detects [FlakFull] from the standard replicated ServerName and
+  FlakAudio detects the keyword from the standard replicated ServerName and
   releases forced Competitive mode automatically.
 
 Option 2 - ServerActor or Mutator (no tag in ServerName):

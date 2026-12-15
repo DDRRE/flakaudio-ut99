@@ -21,7 +21,7 @@
 - **Competitive Mode & Automatic ACE Fair-Play Enforcement**
   - Competitive mode removes extra positional/reflection cues for zero advantage over stock `ALAudio` — pure fidelity only.
   - On **ACE anti-cheat** servers, FlakAudio **automatically enforces Competitive mode** and pauses `FlakAudioGpu.dll` for that match without modifying your saved `.ini`.
-  - **Server Admins:** Strict ACE servers require no setup. Permissive ACE servers that wish to allow full acoustics can add `[FlakFull]` to `ServerName` or install the included `FlakAudioAllowFull` ServerActor/Mutator — see [`FlakAudioAllowFull/SERVER_ADMIN_ACE.txt`](FlakAudioAllowFull/SERVER_ADMIN_ACE.txt).
+  - **Server Admins:** Strict ACE servers require no setup. Permissive ACE servers that wish to allow full acoustics can include `FlakAudio` anywhere in `ServerName` (case-insensitive, e.g. `My Server | FlakAudio`) or install the included `FlakAudioAllowFull` ServerActor/Mutator — see [`FlakAudioAllowFull/SERVER_ADMIN_ACE.txt`](FlakAudioAllowFull/SERVER_ADMIN_ACE.txt).
 - **Non-Destructive Install & Instant A/B Compare**
   Never replaces stock `ALAudio`. Toggle live mid-match in the console with `flakaudio stock`, configure everything in-game under **`Mod > flakoustics audio`**, and uninstall cleanly in one click.
 
