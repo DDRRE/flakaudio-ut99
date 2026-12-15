@@ -1,0 +1,2 @@
+[Public]
+Object=(Name=FlakAudioAllowFull.FlakAudioAllowFull,Class=Class,MetaClass=Engine.Mutator,Description="FlakAudio: Allow Full Acoustics (ACE),Permits FlakAudio clients on ACE servers to run full acoustics instead of forced Competitive mode.")

@@ -1,0 +1,37 @@
+FlakAudio / flakoustics for Unreal Tournament (UT99)
+Copyright (c) DDRRE / Snir Hassidim. All rights reserved.
+
+1. PROPRIETARY FREEWARE (FlakAudio, FlakAudioGpu, FlakAudioMenu)
+   The compiled FlakAudio driver binaries (FlakAudio.dll, FlakAudio.so,
+   FlakAudio.dylib), GPU compute module (FlakAudioGpu.dll), in-game menu
+   package (FlakAudioMenu.u), installers, and documentation are proprietary
+   freeware by DDRRE / Snir Hassidim, built against the OldUnreal 469 ALAudio
+   SDK (Epic Games / OldUnreal). Not an official OldUnreal build.
+
+   Permission is granted to download and use these binaries free of charge for
+   personal, non-commercial gameplay, and to redistribute unmodified release
+   archives with attribution. Commercial use, reverse engineering,
+   decompilation, disassembly, or unauthorized modification of these binaries
+   is prohibited except to the extent expressly permitted by applicable law or
+   by Section 6 of the GNU LGPL 2.1 solely for debugging modifications to
+   FlakEalMan.
+
+   THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED.
+
+2. STANDALONE LGPL 2.1 COMPONENT (FlakEalMan)
+   EAX room-file parsing is implemented in FlakEalMan (FlakEalMan.dll,
+   FlakEalMan.so, FlakEalMan.dylib), a separate dynamically loaded shared
+   library based on EalMan (senneschall/EalMan) and licensed under the GNU
+   Lesser General Public License v2.1 (GNU LGPL 2.1, Section 6(b)).
+   Full source code and build files are provided in the FlakEalMan/ directory
+   alongside the full LGPL 2.1 license text (LICENSE-EalMan-LGPL-2.1.txt).
+   FlakAudio loads FlakEalMan dynamically at runtime via the public C ABI
+   (FlakEalMan_GetApi) and contains no LGPL object code; users may replace
+   FlakEalMan with a compatible build.
+
+3. THIRD-PARTY ASSETS
+   - Bundled HRTF head models derive from MIT KEMAR, SADIE II (Apache 2.0),
+     and HUTUBS (CC BY 4.0); see HRTF_CREDITS.txt inside each package.
+   - Original Creative Labs UT EAX patch installers (uteaxdm.exe, uteaxctf.exe)
+     are included unmodified as redistributables for .eal extraction only.

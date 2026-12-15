@@ -1,0 +1,57 @@
+flakoustics / FlakAudio v1.0 - Server Admin Guide (ACE & Competitive Mode)
+==========================================================================
+
+DEFAULT BEHAVIOR ON ACE SERVERS (NO ACTION REQUIRED FOR STRICT SERVERS)
+-----------------------------------------------------------------------
+When a player running FlakAudio joins any online server with ACE anti-cheat
+active, FlakAudio automatically enforces Competitive mode for that match:
+  - Competitive mode (EalClarityGuard=1) is forced on for the session
+    (no live ray-traced reflection advantage, no custom room-model advantage,
+    no kill confirmation ping).
+  - GPU offload (FlakAudioGpu.dll) is paused automatically.
+  - The player's saved UnrealTournament.ini settings are never modified; once
+    they leave the ACE server, their saved settings resume automatically.
+
+Strict / league / PUG ACE servers do not need to install or configure anything.
+
+
+ALLOWING FULL ACOUSTICS ON PERMISSIVE ACE SERVERS
+-------------------------------------------------
+If you run a casual or permissive ACE server and want FlakAudio players to
+keep their chosen full acoustics quality (ULTRA / LUDICROUS) instead of forced
+Competitive mode, pick EITHER option below:
+
+Option 1 - Zero-download ServerName tag (easiest, no client downloads):
+  In your server's UnrealTournament.ini under [Engine.GameReplicationInfo],
+  add [FlakFull] anywhere in ServerName (case-insensitive), for example:
+
+    [Engine.GameReplicationInfo]
+    ServerName=My UT99 Server [FlakFull]
+
+  FlakAudio detects [FlakFull] from the standard replicated ServerName and
+  releases forced Competitive mode automatically.
+
+Option 2 - ServerActor or Mutator (no tag in ServerName):
+  Copy FlakAudioAllowFull.u and FlakAudioAllowFull.int from this folder into
+  your server's System directory, then add the package to UnrealTournament.ini:
+
+    [Engine.GameEngine]
+    ServerPackages=FlakAudioAllowFull
+
+  Then enable it either as a ServerActor (recommended, runs on every map
+  without touching MapVote or mutator chains):
+
+    [Engine.GameEngine]
+    ServerActors=FlakAudioAllowFull.FlakAudioAllowFullActor
+
+  OR as a standard mutator on the server command line / MapVote:
+
+    ?Mutator=FlakAudioAllowFull.FlakAudioAllowFull
+
+  FlakAudioAllowFull spawns a tiny replicated Info actor
+  (FlakAudioAllowFullRule) on each map. Clients cannot spoof it on servers
+  that do not load FlakAudioAllowFull.
+
+Compatibility:
+  FlakAudioAllowFull.u uses only standard Engine classes (Mutator / Info) and
+  works on all UT99 server versions (436, 451, 469a-469f, Windows & Linux).
