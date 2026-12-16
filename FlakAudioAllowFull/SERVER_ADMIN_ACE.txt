@@ -12,7 +12,36 @@ active, FlakAudio automatically enforces Competitive mode for that match:
   - The player's saved UnrealTournament.ini settings are never modified; once
     they leave the ACE server, their saved settings resume automatically.
 
-Strict / league / PUG ACE servers do not need to install or configure anything.
+Strict / league / PUG ACE servers only need to whitelist the FlakAudio binary
+hashes in ACE (see ACEFileList entries below); no ServerActor or ServerName
+change is required.
+
+
+ACE FILELIST WHITELISTING (MD5 HASHES - BUILD 1232 / v1.0)
+----------------------------------------------------------
+Add the tab-separated lines below to ACEFileList.txt, or place them in
+System/ACEFileList-ACEv14g.txt on ACE v1.4g+ (with a list identifier line at
+the top, e.g. FLAKAUDIO_1232) so they persist across automatic list updates:
+
+FLAKAUDIO.DLL	2597376	A4D857B07FB2E26C7832F96CF0516975	FlakAudio v1.0 build 1232 Win64
+FLAKEALMAN.DLL	229376	3BFBA17585E71CA1B4D553C837F08D91	FlakAudio v1.0 build 1232 FlakEalMan Win64
+FLAKAUDIOGPU.DLL	583168	858F4FDDFE5BF7FA6ADEBE2621004827	FlakAudio v1.0 build 1232 GPU Win64
+FLAKAUDIO.SO	3232424	D4B33F313D9E22B2D567B0086D8FCA5E	FlakAudio v1.0 build 1232 Linux x64
+FLAKEALMAN.SO	617200	087A13D9430EECEA5BAAD9DDDFB1894C	FlakAudio v1.0 build 1232 FlakEalMan Linux x64
+FLAKAUDIO.SO	2040848	BE1B9AC7DE0ABD8D62B1B399FF9D8E22	FlakAudio v1.0 build 1232 Linux ARM64
+FLAKEALMAN.SO	34432	7F46550FFFD4782DDE7BA202EEB46047	FlakAudio v1.0 build 1232 FlakEalMan Linux ARM64
+FLAKAUDIO.DYLIB	2397584	917B945519574C81DED1AFB9868B127B	FlakAudio v1.0 build 1232 macOS ARM64
+FLAKEALMAN.DYLIB	79344	ECB61DBBCDB94B6092AE63D4B8D69186	FlakAudio v1.0 build 1232 FlakEalMan macOS ARM64
+FLAKAUDIOMENU.U	56212	B938F75C94E1E1FC150D3ACA3B021F91	FlakAudio v1.0 build 1232 Menu
+FLAKAUDIOALLOWFULL.U	992	DE7FB50DBA8D1B37A8EEA87373368E5C	FlakAudio v1.0 build 1232 Server Opt-Out (Optional)
+
+Note on ACETweakList.txt:
+  ACE v1.4g AntiTweak currently inspects .u package default tweaks and
+  URenderDevice ("Renderer") live properties, not UAudioSubsystem properties.
+  FlakAudio already exposes FlakAudio.FlakAudioSubsystem.CompetitiveActive
+  (read-only, non-config UBoolProperty refreshed every tick) so if a future
+  ACE version adds Audio live-property checks alongside Renderer, server
+  admins will be able to enforce CompetitiveActive directly in ACETweakList.txt.
 
 
 ALLOWING FULL ACOUSTICS ON PERMISSIVE ACE SERVERS
