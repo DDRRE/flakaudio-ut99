@@ -252,7 +252,7 @@ You decide what your players hear. On ACE servers FlakAudio v1.0 stays locked to
 
 ## Credits and license
 
-FlakAudio is made by **DDRRE / Snir Hassidim** and is powered by **flakoustics**, its own acoustics engine. It is proprietary freeware: free for personal, non-commercial use, all rights reserved. See [LICENSE.txt](LICENSE.txt).
+FlakAudio is made by **DDRRE / Snir Hassidim**. It is powered by **flakoustics**, its own acoustics engine, and integrates **FlakAudio ECLIPSE**, its own surround upmixer for the music. FlakAudio for Unreal Tournament is proprietary freeware: free for personal, non-commercial use, all rights reserved. See [LICENSE.txt](LICENSE.txt).
 
 - Built against the OldUnreal 469 ALAudio SDK (Epic Games / OldUnreal), with output through OpenAL Soft
 - `FlakEalMan` is licensed under the LGPL 2.1 and based on [senneschall/EalMan](https://github.com/senneschall/EalMan)
