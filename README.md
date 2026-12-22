@@ -121,7 +121,7 @@ Eight quality levels from STOCK to **LUDICROUS**, plus an Automatic mode that ad
 <td width="50%" valign="top">
 
 ### Fair by design
-Competitive mode keeps to what stock UT99 lets you hear. On servers with ACE anti-cheat it turns on by itself.
+Competitive mode keeps to what stock UT99 lets you hear. On servers with ACE anti-cheat it is locked on for the match, unless the server admins explicitly approve the full FlakAudio sound.
 
 </td>
 </tr>
@@ -159,7 +159,7 @@ No. FlakAudio installs next to the stock driver and never overwrites it. The uni
 <summary><b>Can I play online with it?</b></summary>
 <br>
 
-Yes. On servers that run ACE, FlakAudio switches to Competitive mode for the match and leaves your own settings untouched. A server that checks files with ACE has to add FlakAudio to its list first: the [guide for server admins](docs/SERVER_ADMINS.md) has everything needed.
+Yes. On servers that run ACE anti-cheat, FlakAudio v1.0 locks itself to Competitive mode for the match. The full sound plays there only if the server admins explicitly approve it. Your own settings stay untouched and come back afterwards. A server that checks files with ACE has to add FlakAudio to its list first: the [guide for server admins](docs/SERVER_ADMINS.md) has everything needed.
 
 </details>
 
@@ -189,7 +189,7 @@ Questions, feedback, bug reports and news about new versions.
 
 ## For server admins
 
-Players on ACE servers get Competitive mode automatically. File hashes for `ACEFileList`, and how to allow the full sound on casual servers: **[Guide for server admins](docs/SERVER_ADMINS.md)**
+You decide what your players hear. On ACE servers FlakAudio v1.0 stays locked to Competitive mode until you explicitly approve the full sound. File hashes for `ACEFileList` and the approval step by step: **[Guide for server admins](docs/SERVER_ADMINS.md)**
 
 ## In this repository
 
