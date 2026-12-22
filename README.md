@@ -45,38 +45,80 @@ Needs Unreal Tournament with [OldUnreal patch 469f-rc7](https://github.com/OldUn
 <td width="50%" valign="top">
 
 ### Real-time ray tracing
-Sound rays run through the actual map geometry, live: walls, floors, ceilings, doorways, corridors, moving doors and lifts, with double-bounce reflections. Big halls ring, small rooms stay tight, walls muffle what is behind them.
+Sound rays run through the actual map, live: walls, floors, ceilings, corridors, moving doors and lifts, with double-bounce reflections. Stone rings, wood stays warm, metal bites.
 
 </td>
 <td width="50%" valign="top">
 
-### Headphones in 3D
-Real 3D direction on ordinary headphones, with a choice of head models to match your ears.
+### Rooms you can hear
+Big halls thunder, small rooms stay tight, doorways let the fight spill through. 109 maps come with their room shapes worked out in advance.
 
 </td>
 </tr>
 <tr>
-<td valign="top">
+<td width="50%" valign="top">
 
-### Surround speakers
-Native 2.0, 4.0, 5.1 and 7.1 output. **ECLIPSE** spreads the original soundtrack across 5.1 and 7.1 systems.
+### Walls that work
+What is behind a wall sounds like it is behind a wall. Open the door and the fight hits you.
 
 </td>
-<td valign="top">
+<td width="50%" valign="top">
 
-### Classic EAX
-Restores the original EAX rooms of UT99. Choose `EAX COMPATIBILITY` to hear them as they were.
+### Sound that travels
+See the flash across the map, then hear the shot arrive. Far away finally sounds far away.
 
 </td>
 </tr>
 <tr>
-<td valign="top">
+<td width="50%" valign="top">
+
+### True 3D on headphones
+Real 3D direction on any pair of headphones. Pick the head model that fits your ears: MIT KEMAR, SADIE II or HUTUBS.
+
+</td>
+<td width="50%" valign="top">
+
+### Room-shaking bass
+At LUDICROUS, rooms get physical bass. Your subwoofer will notice the Redeemer.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### Integrates FlakAudio ECLIPSE
+Our own surround upmixer puts you in the middle of the original soundtrack. FlakAudio ECLIPSE spreads the UT99 music across 5.1, 7.1 or 3D headphones.
+
+</td>
+<td width="50%" valign="top">
 
 ### GPU accelerated
-On Windows, DirectX 12 async compute moves the heavy acoustics to your graphics card. Any DirectX 12 card works. No RTX card needed.
+DirectX 12 async compute moves the heavy acoustics to your graphics card. Works on every DirectX 12 card, with live status in the menu.
 
 </td>
-<td valign="top">
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### Kill confirm and arena announcer
+The death cry of your frag cuts through the chaos, and the announcer booms like a real arena PA.
+
+</td>
+<td width="50%" valign="top">
+
+### The original EAX, restored
+Creative's classic UT99 EAX rooms are back. Choose `EAX COMPATIBILITY` and it is 1999 again.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### Runs on everything, up to LUDICROUS
+Eight quality levels from STOCK to **LUDICROUS**, plus an Automatic mode that adapts to your PC. LOW even suits handhelds and ARM boards.
+
+</td>
+<td width="50%" valign="top">
 
 ### Fair by design
 Competitive mode keeps to what stock UT99 lets you hear. On servers with ACE anti-cheat it turns on by itself.
@@ -85,13 +127,23 @@ Competitive mode keeps to what stock UT99 lets you hear. On servers with ACE ant
 </tr>
 </table>
 
+**And also:** native 2.0, 4.0, 5.1 and 7.1 output, listening profiles for night, home theater and audiophile setups, a full volume mixer, everything adjustable live in the game, and an instant before / after comparison with one key.
+
+## Coming in v1.3
+
+**Hardware ray tracing on RT cores.** The rays move onto the ray tracing hardware of modern graphics cards, through DirectX Raytracing and Vulkan. It is in development now. News and test builds first on [Discord](https://discord.gg/F46TmyydXJ).
+
 ## Getting started
 
 1. **Download** the file for your system and extract it outside your UT folder.
 2. **Install:** double-click `INSTALL.bat` on Windows or `Install.command` on macOS, or run `./install.sh` on Linux.
 3. **Play.** All settings are in the game under **Mod > flakoustics audio**.
 
-To compare, type `flakaudio stock` in the console during a match and switch back and forth.
+**Want to hear the difference?** Bind it to a key and flip back and forth in the middle of a match:
+
+```text
+set input F8 flakaudio stock
+```
 
 ## FAQ
 
@@ -115,7 +167,7 @@ Yes. On servers that run ACE, FlakAudio switches to Competitive mode for the mat
 <summary><b>Do I need special hardware?</b></summary>
 <br>
 
-No. It works with stereo speakers, any headphones and surround systems. A DirectX 12 graphics card helps at the highest quality levels on Windows, but is not required.
+No. It works with stereo speakers, any headphones and surround systems. A DirectX 12 graphics card takes load off your processor at the highest quality levels on Windows, but is not required.
 
 </details>
 
