@@ -87,7 +87,7 @@ At LUDICROUS, rooms get physical bass. Your subwoofer will notice the Redeemer.
 <td width="50%" valign="top">
 
 ### Integrates FlakAudio ECLIPSE
-Our own surround upmixer puts you in the middle of the original soundtrack. FlakAudio ECLIPSE spreads the UT99 music across 5.1, 7.1 or 3D headphones.
+Our own surround upmixer puts you in the middle of the original soundtrack. FlakAudio ECLIPSE spreads the UT99 music across your 5.1 or 7.1 speakers.
 
 </td>
 <td width="50%" valign="top">
@@ -131,7 +131,60 @@ Competitive mode keeps to what stock UT99 lets you hear. On servers with ACE ant
 
 ## Coming in v1.3
 
-**Hardware ray tracing on RT cores.** The rays move onto the ray tracing hardware of modern graphics cards, through DirectX Raytracing and Vulkan. It is in development now. News and test builds first on [Discord](https://discord.gg/F46TmyydXJ).
+The next release is the big one. Everything built since v1.0 lands in a single version:
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### Next-level ray tracing
+- **Hardware ray tracing on RT cores**
+- Third-order reflections
+- The full acoustic model, now on more quality levels: LUDICROUS features move down to ULTRA, VERY HIGH and below
+- Rooms for custom maps, prepared in advance by the new room baker
+
+</td>
+<td width="50%" valign="top">
+
+### Faster everywhere
+- A new scheduler and a major performance boost
+- GPU acceleration through **Vulkan**, on Linux too
+- Built for OldUnreal 469f-rc8
+- A cleaner install on macOS
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### More arena
+- **Arena Mode:** turn the room depth all the way up
+- Close and mid-range fights with more clarity
+- **Optional new sound effects,** if you want them: bullets and beams that whizz past your head, and new sounds when you dive underwater
+
+
+</td>
+<td valign="top">
+
+### Your setup, your sound
+- Full FlakAudio room sound on plain **stereo speakers**
+- **FlakAudio ECLIPSE on headphones**
+- A headphone wizard that finds the right 3D profile for your ears
+- Reworked listening profiles: competitive, night, home theater, audiophile
+
+</td>
+</tr>
+</table>
+
+> **The original UT99 sounds stay the original UT99 sounds.** New sound effects are strictly opt-in: they are off until you turn them on yourself.
+
+**For servers:** a mutator that allows every quality level or locks everyone to Competitive mode, and that lifts the game's limit on how far sounds carry. With InstaGib Plus support.
+
+Follow the development and try test builds first on [Discord](https://discord.gg/F46TmyydXJ).
+
+## Known limitation: ACE servers
+
+FlakAudio is not on the global ACE whitelist yet, so servers that run ACE anti-cheat will usually kick you when you join with it. **We are working on the approval.** Until then, switch to the stock sound driver before you join an ACE server (on Windows: `flakoustics_setup.bat` in your UT `System` folder, option 1) and switch back afterwards. A server admin can also [add FlakAudio to the server's own list](docs/SERVER_ADMINS.md).
 
 ## Getting started
 
@@ -159,7 +212,7 @@ No. FlakAudio installs next to the stock driver and never overwrites it. The uni
 <summary><b>Can I play online with it?</b></summary>
 <br>
 
-Yes. On servers that run ACE anti-cheat, FlakAudio v1.0 locks itself to Competitive mode for the match. The full sound plays there only if the server admins explicitly approve it. Your own settings stay untouched and come back afterwards. A server that checks files with ACE has to add FlakAudio to its list first: the [guide for server admins](docs/SERVER_ADMINS.md) has everything needed.
+Yes, on servers without ACE anti-cheat it works right away. ACE servers are a [known limitation](#known-limitation-ace-servers): they usually kick you until FlakAudio is on the ACE whitelist. Where an admin has added it, FlakAudio v1.0 locks itself to Competitive mode for the match. The full sound plays there only if the server admins explicitly approve it. Your own settings stay untouched and come back afterwards. Admins find everything in the [guide for server admins](docs/SERVER_ADMINS.md).
 
 </details>
 
