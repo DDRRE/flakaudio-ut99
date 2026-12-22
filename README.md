@@ -176,7 +176,7 @@ The next release is the big one. Everything built since v1.0 lands in a single v
 </tr>
 </table>
 
-> **The original UT99 sounds stay the original UT99 sounds.** New sound effects are strictly opt-in: they are off until you turn them on yourself.
+> **The original UT99 sounds stay the original UT99 sounds.** New sound effects are optional: the installer asks if you want them, and one switch in the menu turns them on or off anytime.
 
 **For servers:** a mutator that allows every quality level or locks everyone to Competitive mode, and that lifts the game's limit on how far sounds carry. With InstaGib Plus support.
 
