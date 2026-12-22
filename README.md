@@ -1,80 +1,159 @@
-# FlakAudio (flakoustics) for Unreal Tournament (UT99)
+<p align="center">
+  <img src="assets/flakaudio-logo.png" alt="FlakAudio" width="300">
+</p>
 
-**FlakAudio** is a next-generation spatial audio driver for *Unreal Tournament (1999)* on **OldUnreal Patch 469f-rc7+**, bringing real-time acoustic ray tracing, room-shaped reverb, GPU compute acceleration, **FlakAudio ECLIPSE** surround music upmixing, and bundled HRTF head models to UT99 — while installing cleanly alongside the stock `ALAudio` driver.
+<h2 align="center">Real-time ray-traced audio for Unreal Tournament (1999)</h2>
 
-> **Latest Release:** See the [**Releases**](https://github.com/DDRRE/flakaudio-ut99/releases/latest) page for Windows x64, Linux x64, Linux ARM64, and macOS (Apple Silicon) downloads.
+<p align="center">
+  Every shot, step and explosion is ray traced through the real map while you play.<br>
+  Hear it bounce off the walls, ring through the halls and come around the corner.
+</p>
 
----
+<p align="center">
+  <a href="https://github.com/DDRRE/flakaudio-ut99/releases/latest"><img src="https://img.shields.io/github/v/release/DDRRE/flakaudio-ut99?style=for-the-badge&label=Download&color=FFC400&labelColor=1b1c1f" alt="Download the latest release"></a>
+  <a href="https://discord.gg/F46TmyydXJ"><img src="https://img.shields.io/badge/Discord-Join_us-5865F2?style=for-the-badge&logo=discord&logoColor=white&labelColor=1b1c1f" alt="Join the Discord"></a>
+  <img src="https://img.shields.io/badge/Windows_%7C_Linux_%7C_macOS-1b1c1f?style=for-the-badge" alt="Windows, Linux and macOS">
+</p>
 
-## Key Features
-
-- **Original EAX Patch + Environmental Rooms (`FlakEalMan`)**
-  Restores classic UT99 EAX environments via [EalMan](https://github.com/senneschall/EalMan) (shipped as the separate LGPL 2.1 library `FlakEalMan`). Select **`EAX COMPATIBILITY`** to hear the classic EAX mix.
-- **flakoustics Real-Time Acoustic Engine**
-  Real-time acoustic ray tracing against real map geometry (walls, doorways, corridors, movers, double-bounce reflections, and room-shaped reverb) with a fully tuned weapon, announcer, and dynamic-range mix (**Night**, **Home Theater**, and **Audiophile** profiles).
-- **GPU Acceleration (Windows DirectX 12 Async Compute)**
-  `FlakAudioGpu.dll` offloads heavy `ULTRA` / `LUDICROUS` acoustic workloads to any DirectX 12 GPU via async compute shaders (no hardware RT cores required; cross-platform Vulkan in development).
-- **FlakAudio ECLIPSE Music Upmixer**
-  Tuned specifically for the *Unreal Tournament: GOTY* OST on 5.1 / 7.1 surround speaker setups.
-- **Headphones & Surround Speakers via OpenAL Soft**
-  Native HRTF headphone 3D (with optional MIT KEMAR, SADIE II, and HUTUBS head models) plus 2.0, 4.0, 5.1, and 7.1 speaker output.
-- **Competitive Mode & Automatic ACE Fair-Play Enforcement**
-  - Competitive mode removes extra positional/reflection cues for zero advantage over stock `ALAudio` — pure fidelity only.
-  - On **ACE anti-cheat** servers, FlakAudio **automatically enforces Competitive mode** and pauses `FlakAudioGpu.dll` for that match without modifying your saved `.ini`.
-  - **Server Admins:** Strict ACE servers require no setup. Permissive ACE servers that wish to allow full acoustics can include `FlakAudio` anywhere in `ServerName` (case-insensitive, e.g. `My Server | FlakAudio`) or install the included `FlakAudioAllowFull` ServerActor/Mutator — see [`FlakAudioAllowFull/SERVER_ADMIN_ACE.txt`](FlakAudioAllowFull/SERVER_ADMIN_ACE.txt).
-- **Non-Destructive Install & Instant A/B Compare**
-  Never replaces stock `ALAudio`. Toggle live mid-match in the console with `flakaudio stock`, configure everything in-game under **`Mod > flakoustics audio`**, and uninstall cleanly in one click.
-
----
-
-## Quick Install
-
-1. Download the archive for your platform from [**Releases**](https://github.com/DDRRE/flakaudio-ut99/releases/latest):
-   - **Windows x64:** `flakaudio-ut99-1232-win64.zip` — extract outside your UT folder and double-click `INSTALL.bat`.
-   - **Linux x64 / ARM64:** `flakaudio-ut99-1232-linux-x64.tar.gz` (or `.zip`) / `flakaudio-ut99-1232-linux-arm64.tar.gz` (or `.zip`) — extract and run `./install.sh`.
-   - **macOS (Apple Silicon):** `flakaudio-ut99-1232-macos-arm64.zip` — extract and double-click `Install.command` (or run `./install.sh`).
-2. Launch Unreal Tournament and open **`Mod > flakoustics audio`** to adjust quality, listening profile, headphone 3D, music surround, and GPU acceleration.
+<p align="center">
+  <a href="#download">Download</a> &nbsp;&middot;&nbsp;
+  <a href="#features">Features</a> &nbsp;&middot;&nbsp;
+  <a href="#getting-started">Getting started</a> &nbsp;&middot;&nbsp;
+  <a href="#faq">FAQ</a> &nbsp;&middot;&nbsp;
+  <a href="docs/SERVER_ADMINS.md">Server admins</a> &nbsp;&middot;&nbsp;
+  <a href="https://discord.gg/F46TmyydXJ">Discord</a>
+</p>
 
 ---
 
-## ACE Anti-Cheat Whitelisting (Server Admins)
+## Download
 
-FlakAudio automatically detects ACE anti-cheat on any server and **fails closed** into Competitive mode (disabling extra spatial reflection cues and pausing `FlakAudioGpu.dll`, without modifying the player's `.ini`).
+| Platform | File |
+|:--|:--|
+| **Windows** (x64) | [flakaudio-ut99-1232-win64.zip](https://github.com/DDRRE/flakaudio-ut99/releases/latest/download/flakaudio-ut99-1232-win64.zip) |
+| **Linux** (x64, glibc 2.35+) | [tar.gz](https://github.com/DDRRE/flakaudio-ut99/releases/latest/download/flakaudio-ut99-1232-linux-x64.tar.gz) or [zip](https://github.com/DDRRE/flakaudio-ut99/releases/latest/download/flakaudio-ut99-1232-linux-x64.zip) |
+| **Linux** (ARM64, glibc 2.29+) | [tar.gz](https://github.com/DDRRE/flakaudio-ut99/releases/latest/download/flakaudio-ut99-1232-linux-arm64.tar.gz) or [zip](https://github.com/DDRRE/flakaudio-ut99/releases/latest/download/flakaudio-ut99-1232-linux-arm64.zip) |
+| **macOS** (Apple Silicon) | [flakaudio-ut99-1232-macos-arm64.zip](https://github.com/DDRRE/flakaudio-ut99/releases/latest/download/flakaudio-ut99-1232-macos-arm64.zip) |
 
-- **Whitelisting (Required for ACE servers):** Paste the entries below into your server's `ACEFileList.txt`, or into **`System/ACEFileList-ACEv14g.txt`** on ACE v1.4g+ (with a list identifier line at the top, e.g. `FLAKAUDIO_1232`) so your entries persist across automatic FileList updates.
-- **Note on `ACETweakList.txt`:** Live testing on ACE v1.4g (`bEnableAntiTweak=true`) confirmed that AntiTweak currently checks `.u` package defaults and `URenderDevice` (`Renderer`) live properties, not `UAudioSubsystem` (`Engine->Audio`). FlakAudio already exposes **`FlakAudio.FlakAudioSubsystem.CompetitiveActive`** as a read-only, non-config `UBoolProperty` (`CPF_Const | CPF_EditConst`, refreshed every tick) so TweakList enforcement will work with zero driver changes if ACE adds `Audio` property checks in a future release.
-- **Permissive ACE Servers (Optional):** Strict ACE servers need no extra configuration beyond whitelisting the hashes below. Casual ACE servers that want to allow full acoustics (`ULTRA` / `LUDICROUS`) can include `FlakAudio` anywhere in `ServerName` (case-insensitive) or install `FlakAudioAllowFull.u` — see [`FlakAudioAllowFull/SERVER_ADMIN_ACE.txt`](FlakAudioAllowFull/SERVER_ADMIN_ACE.txt).
+Needs Unreal Tournament with [OldUnreal patch 469f-rc7](https://github.com/OldUnreal/UnrealTournamentPatches/releases) or newer.
+[Release notes](RELEASE_NOTES_v1.0_build_1232.md) | [Checksums](https://github.com/DDRRE/flakaudio-ut99/releases/latest/download/CHECKSUMS.sha256)
 
-### Build 1232 (`v1.0`) — `ACEFileList` Entries (`<FileName> <Size> <MD5> <Identifier>`)
+## Features
 
-```text
-FLAKAUDIO.DLL	2597376	A4D857B07FB2E26C7832F96CF0516975	FlakAudio v1.0 build 1232 Win64
-FLAKEALMAN.DLL	229376	3BFBA17585E71CA1B4D553C837F08D91	FlakAudio v1.0 build 1232 FlakEalMan Win64
-FLAKAUDIOGPU.DLL	583168	858F4FDDFE5BF7FA6ADEBE2621004827	FlakAudio v1.0 build 1232 GPU Win64
-FLAKAUDIO.SO	3232424	D4B33F313D9E22B2D567B0086D8FCA5E	FlakAudio v1.0 build 1232 Linux x64
-FLAKEALMAN.SO	617200	087A13D9430EECEA5BAAD9DDDFB1894C	FlakAudio v1.0 build 1232 FlakEalMan Linux x64
-FLAKAUDIO.SO	2040848	BE1B9AC7DE0ABD8D62B1B399FF9D8E22	FlakAudio v1.0 build 1232 Linux ARM64
-FLAKEALMAN.SO	34432	7F46550FFFD4782DDE7BA202EEB46047	FlakAudio v1.0 build 1232 FlakEalMan Linux ARM64
-FLAKAUDIO.DYLIB	2397584	917B945519574C81DED1AFB9868B127B	FlakAudio v1.0 build 1232 macOS ARM64
-FLAKEALMAN.DYLIB	79344	ECB61DBBCDB94B6092AE63D4B8D69186	FlakAudio v1.0 build 1232 FlakEalMan macOS ARM64
-FLAKAUDIOMENU.U	56212	B938F75C94E1E1FC150D3ACA3B021F91	FlakAudio v1.0 build 1232 Menu
-FLAKAUDIOALLOWFULL.U	992	DE7FB50DBA8D1B37A8EEA87373368E5C	FlakAudio v1.0 build 1232 Server Opt-Out (Optional)
-```
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### Real-time ray tracing
+Sound rays run through the actual map geometry, live: walls, floors, ceilings, doorways, corridors, moving doors and lifts, with double-bounce reflections. Big halls ring, small rooms stay tight, walls muffle what is behind them.
+
+</td>
+<td width="50%" valign="top">
+
+### Headphones in 3D
+Real 3D direction on ordinary headphones, with a choice of head models to match your ears.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### Surround speakers
+Native 2.0, 4.0, 5.1 and 7.1 output. **ECLIPSE** spreads the original soundtrack across 5.1 and 7.1 systems.
+
+</td>
+<td valign="top">
+
+### Classic EAX
+Restores the original EAX rooms of UT99. Choose `EAX COMPATIBILITY` to hear them as they were.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### GPU accelerated
+On Windows, DirectX 12 async compute moves the heavy acoustics to your graphics card. Any DirectX 12 card works. No RTX card needed.
+
+</td>
+<td valign="top">
+
+### Fair by design
+Competitive mode keeps to what stock UT99 lets you hear. On servers with ACE anti-cheat it turns on by itself.
+
+</td>
+</tr>
+</table>
+
+## Getting started
+
+1. **Download** the file for your system and extract it outside your UT folder.
+2. **Install:** double-click `INSTALL.bat` on Windows or `Install.command` on macOS, or run `./install.sh` on Linux.
+3. **Play.** All settings are in the game under **Mod > flakoustics audio**.
+
+To compare, type `flakaudio stock` in the console during a match and switch back and forth.
+
+## FAQ
+
+<details>
+<summary><b>Does it replace the original sound driver?</b></summary>
+<br>
+
+No. FlakAudio installs next to the stock driver and never overwrites it. The uninstaller puts everything back.
+
+</details>
+
+<details>
+<summary><b>Can I play online with it?</b></summary>
+<br>
+
+Yes. On servers that run ACE, FlakAudio switches to Competitive mode for the match and leaves your own settings untouched. A server that checks files with ACE has to add FlakAudio to its list first: the [guide for server admins](docs/SERVER_ADMINS.md) has everything needed.
+
+</details>
+
+<details>
+<summary><b>Do I need special hardware?</b></summary>
+<br>
+
+No. It works with stereo speakers, any headphones and surround systems. A DirectX 12 graphics card helps at the highest quality levels on Windows, but is not required.
+
+</details>
+
+<details>
+<summary><b>Where do I get help or report a bug?</b></summary>
+<br>
+
+Ask on [Discord](https://discord.gg/F46TmyydXJ) or open an [issue](https://github.com/DDRRE/flakaudio-ut99/issues). Please include your system, your speaker or headphone setup and the file `System/UnrealTournament.log`.
+
+</details>
+
+## Community
+
+<p>
+  <a href="https://discord.gg/F46TmyydXJ"><img src="https://img.shields.io/badge/Join_the_FlakAudio_Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join the FlakAudio Discord"></a>
+</p>
+
+Questions, feedback, bug reports and news about new versions.
+
+## For server admins
+
+Players on ACE servers get Competitive mode automatically. File hashes for `ACEFileList`, and how to allow the full sound on casual servers: **[Guide for server admins](docs/SERVER_ADMINS.md)**
+
+## In this repository
+
+- **[Releases](https://github.com/DDRRE/flakaudio-ut99/releases)**: the official downloads
+- **[`FlakEalMan/`](FlakEalMan/)**: source of the EAX room file library (LGPL 2.1). You can rebuild or swap it on its own.
+- **[`FlakAudioAllowFull/`](FlakAudioAllowFull/)**: the server add-on that allows the full sound, with its [guide](FlakAudioAllowFull/SERVER_ADMIN_ACE.txt)
+
+## Credits and license
+
+FlakAudio is made by **DDRRE / Snir Hassidim** and is powered by **flakoustics**, its own acoustics engine. It is proprietary freeware: free for personal, non-commercial use, all rights reserved. See [LICENSE.txt](LICENSE.txt).
+
+- Built against the OldUnreal 469 ALAudio SDK (Epic Games / OldUnreal), with output through OpenAL Soft
+- `FlakEalMan` is licensed under the LGPL 2.1 and based on [senneschall/EalMan](https://github.com/senneschall/EalMan)
+- Head models derived from MIT KEMAR, SADIE II (University of York, Apache 2.0) and HUTUBS (TU Berlin, CC BY 4.0)
+- The original Creative EAX patch installers are redistributed unmodified, only to extract the `.eal` files
 
 ---
 
-## Contents of This Repository
-
-This repository hosts official binary releases and the open-source companion components:
-
-- [`FlakEalMan/`](FlakEalMan/) — Standalone **GNU LGPL 2.1** shared library (`FlakEalMan.dll` / `.so` / `.dylib`) providing `.eal` room-file parsing over a public C ABI (`FlakEalMan_GetApi`), allowing users to rebuild or swap `FlakEalMan` independently (LGPL 2.1 Section 6(b)).
-- [`FlakAudioAllowFull/`](FlakAudioAllowFull/) — Server-admin UnrealScript mutator/ServerActor (`FlakAudioAllowFull.u`) and guide ([`SERVER_ADMIN_ACE.txt`](FlakAudioAllowFull/SERVER_ADMIN_ACE.txt)) for permissive ACE servers.
-
----
-
-## Credits & Licensing
-
-- **FlakAudio / flakoustics** (`FlakAudio.dll`/`.so`/`.dylib`, `FlakAudioGpu.dll`, `FlakAudioMenu.u`) is proprietary freeware by **DDRRE / Snir Hassidim**, built against the OldUnreal 469 ALAudio SDK (Epic Games / OldUnreal). All rights reserved. Free for personal, non-commercial use. See [`LICENSE.txt`](LICENSE.txt). Not an official OldUnreal build.
-- **FlakEalMan** (`FlakEalMan/`) is licensed under the **GNU Lesser General Public License v2.1 (LGPL 2.1)** based on [senneschall/EalMan](https://github.com/senneschall/EalMan).
-- **HRTF Head Models:** Derived from MIT KEMAR, SADIE II (University of York, Apache 2.0), and HUTUBS (TU Berlin, CC BY 4.0).
-- **Creative EAX Patch:** Original Creative Labs installers (`uteaxdm.exe`, `uteaxctf.exe`) are redistributed unmodified for `.eal` extraction only.
+<sub>&copy; 2026 DDRRE / Snir Hassidim. All rights reserved. Unreal Tournament is a trademark of Epic Games. FlakAudio is an independent project and not an official Epic Games or OldUnreal product.</sub>

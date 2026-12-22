@@ -1,5 +1,5 @@
 FlakAudio / flakoustics for Unreal Tournament (UT99)
-Copyright (c) DDRRE / Snir Hassidim. All rights reserved.
+Copyright (c) 2026 DDRRE / Snir Hassidim. All rights reserved.
 
 1. PROPRIETARY FREEWARE (FlakAudio, FlakAudioGpu, FlakAudioMenu)
    The compiled FlakAudio driver binaries (FlakAudio.dll, FlakAudio.so,
