@@ -5,7 +5,7 @@
 <h2 align="center">Real-time ray-traced audio for Unreal Tournament (1999)</h2>
 
 <p align="center">
-  Every shot, step and explosion is ray traced through the real map while you play.<br>
+  Every room gets its own acoustics, live while you play.<br>
   Hear it bounce off the walls, ring through the halls and come around the corner.
 </p>
 
