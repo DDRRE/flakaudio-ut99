@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-labelledby="title">
+  <title id="title">A sharp pulse in a targeting ring</title>
+  <rect x="1" y="1" width="46" height="46" rx="12" fill="#161B22" stroke="#30363D" stroke-width="2"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">
+    <path d="M4.6 4.6Q8.1 1 13 1H20" stroke="#FFC400" opacity=".75"/>
+    <path d="M28 47H35Q40 47 43.4 43.4" stroke="#38BDF8" opacity=".65"/>
+    <circle cx="24" cy="24" r="13" stroke="#38BDF8" fill="none"/>
+    <path stroke="#FFC400" fill="none" d="M24 7V14M24 34V41M7 24H14M34 24H41"/>
+    <path stroke="#FF6B1A" fill="none" d="M15 24H19L22 18L26 30L29 24H33"/>
+  </g>
+</svg>

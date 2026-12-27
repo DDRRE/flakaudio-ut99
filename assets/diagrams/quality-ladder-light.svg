@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="340" viewBox="0 0 1120 340" role="img" aria-labelledby="title desc">
+<title id="title">Quality ladder</title>
+<desc id="desc">Automatic adapts to load. Choose STOCK, classic room compatibility, LOW through VERY HIGH, ULTRA or LUDICROUS.</desc>
+<defs>
+  <linearGradient id="spectrum"><stop stop-color="#FFC400"/><stop offset=".45" stop-color="#FF6B1A"/><stop offset="1" stop-color="#38BDF8"/></linearGradient>
+  <radialGradient id="ember"><stop stop-color="#FFC400" stop-opacity=".95"/><stop offset=".24" stop-color="#FF6B1A" stop-opacity=".48"/><stop offset="1" stop-color="#FF6B1A" stop-opacity="0"/></radialGradient>
+  <clipPath id="trim">
+<rect x="1" y="1" width="1118" height="338" rx="20"/></clipPath>
+</defs>
+<g clip-path="url(#trim)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="1120" height="340" rx="0" fill="#FFFFFF" stroke="none"/>
+<text x="30" y="44" text-anchor="start" fill="#111827" font-size="29" font-weight="700" letter-spacing="0">Quality ladder</text>
+<rect x="30" y="68" width="390" height="63" rx="12" fill="#F6F8FA" stroke="#D0D7DE"/>
+<path d="M51 104l7 -7 7 7 8 -8" fill="none" stroke="#0EA5E9" stroke-width="3" opacity="1"/>
+<text x="89" y="94" text-anchor="start" fill="#075985" font-size="18" font-weight="700" letter-spacing="0">Automatic (-1)</text>
+<text x="89" y="116" text-anchor="start" fill="#4B5563" font-size="17" font-weight="400" letter-spacing="0">Adapts as your PC gets busy.</text>
+<rect x="24" y="202" width="154" height="108" rx="13" fill="#F6F8FA" stroke="#D0D7DE"/>
+<rect x="38" y="203" width="126" height="4" rx="2" fill="#4B5563" stroke="none"/>
+<text x="101" y="242" text-anchor="middle" fill="#4B5563" font-size="32" font-weight="800" letter-spacing="0">0</text>
+<text x="101" y="270" text-anchor="middle" fill="#111827" font-size="20" font-weight="800" letter-spacing="0">STOCK</text>
+<text x="101" y="295" text-anchor="middle" fill="#4B5563" font-size="17" font-weight="400" letter-spacing="0">Original audio</text>
+<rect x="186" y="176" width="176" height="134" rx="13" fill="#F6F8FA" stroke="#D0D7DE"/>
+<rect x="200" y="177" width="148" height="4" rx="2" fill="#0EA5E9" stroke="none"/>
+<text x="274" y="216" text-anchor="middle" fill="#075985" font-size="32" font-weight="800" letter-spacing="0">1</text>
+<text x="274" y="244" text-anchor="middle" fill="#111827" font-size="20" font-weight="800" letter-spacing="0">CLASSIC</text>
+<text x="274" y="269" text-anchor="middle" fill="#4B5563" font-size="17" font-weight="400" letter-spacing="0">Classic files</text>
+<rect x="258" y="282" width="12" height="10" rx="3" fill="#0EA5E9" stroke="none"/>
+<rect x="278" y="282" width="12" height="10" rx="3" fill="#0EA5E9" stroke="none"/>
+<rect x="370" y="148" width="229" height="162" rx="13" fill="#F6F8FA" stroke="#D0D7DE"/>
+<rect x="384" y="149" width="201" height="4" rx="2" fill="#0EA5E9" stroke="none"/>
+<text x="484.5" y="188" text-anchor="middle" fill="#075985" font-size="32" font-weight="800" letter-spacing="0">2–5</text>
+<text x="484.5" y="216" text-anchor="middle" fill="#111827" font-size="20" font-weight="800" letter-spacing="0">LOW – VERY HIGH</text>
+<text x="484.5" y="241" text-anchor="middle" fill="#4B5563" font-size="17" font-weight="400" letter-spacing="0">Room reverb</text>
+<rect x="458.5" y="282" width="12" height="10" rx="3" fill="#0EA5E9" stroke="none"/>
+<rect x="478.5" y="282" width="12" height="10" rx="3" fill="#0EA5E9" stroke="none"/>
+<rect x="498.5" y="282" width="12" height="10" rx="3" fill="#0EA5E9" stroke="none"/>
+<rect x="607" y="105" width="164" height="205" rx="13" fill="#F6F8FA" stroke="#D0D7DE"/>
+<rect x="621" y="106" width="136" height="4" rx="2" fill="#FF6B1A" stroke="none"/>
+<text x="689" y="145" text-anchor="middle" fill="#9A3412" font-size="32" font-weight="800" letter-spacing="0">6</text>
+<text x="689" y="173" text-anchor="middle" fill="#111827" font-size="20" font-weight="800" letter-spacing="0">ULTRA</text>
+<text x="689" y="198" text-anchor="middle" fill="#4B5563" font-size="17" font-weight="400" letter-spacing="0">Live echoes</text>
+<rect x="653" y="282" width="12" height="10" rx="3" fill="#FF6B1A" stroke="none"/>
+<rect x="673" y="282" width="12" height="10" rx="3" fill="#FF6B1A" stroke="none"/>
+<rect x="693" y="282" width="12" height="10" rx="3" fill="#FF6B1A" stroke="none"/>
+<rect x="713" y="282" width="12" height="10" rx="3" fill="#FF6B1A" stroke="none"/>
+<rect x="779" y="25" width="317" height="285" rx="13" fill="#161B22" stroke="#D0D7DE"/>
+<rect x="793" y="26" width="289" height="4" rx="2" fill="#FFC400" stroke="none"/>
+<text x="937.5" y="90" text-anchor="middle" fill="#FFC400" font-size="52" font-weight="800" letter-spacing="0">7</text>
+<text x="937.5" y="125" text-anchor="middle" fill="#F0F6FC" font-size="27" font-weight="800" letter-spacing="0">LUDICROUS</text>
+<path d="M816 145H1059" fill="none" stroke="#30363D" stroke-width="2" opacity="1"/>
+<circle cx="806" cy="170" r="4" fill="#FF6B1A" stroke="none" stroke-width="1" opacity="1"/>
+<text x="822" y="176" text-anchor="start" fill="#F0F6FC" font-size="18" font-weight="600" letter-spacing="0">FIREBALL <tspan font-size="13.5" font-weight="400" fill="#9CA3AF">(supported maps)</tspan></text>
+<circle cx="806" cy="202" r="4" fill="#38BDF8" stroke="none" stroke-width="1" opacity="1"/>
+<text x="822" y="208" text-anchor="start" fill="#F0F6FC" font-size="18" font-weight="600" letter-spacing="0">CONTINUOUS</text>
+<circle cx="806" cy="234" r="4" fill="#FFC400" stroke="none" stroke-width="1" opacity="1"/>
+<text x="822" y="240" text-anchor="start" fill="#F0F6FC" font-size="18" font-weight="600" letter-spacing="0">Bullet Whizz</text>
+<circle cx="806" cy="266" r="4" fill="#38BDF8" stroke="none" stroke-width="1" opacity="1"/>
+<text x="822" y="272" text-anchor="start" fill="#F0F6FC" font-size="18" font-weight="600" letter-spacing="0">GPU Reverb <tspan font-size="13.5" font-weight="400" fill="#9CA3AF">(5.1/7.1/HP 3D)</tspan></text>
+<text x="937.5" y="298" text-anchor="middle" fill="#8B949E" font-size="13" font-weight="500" letter-spacing="0">Competitive off</text>
+</g>
+<rect x="1" y="1" width="1118" height="338" rx="20" fill="none" stroke="#D0D7DE"/>
+</svg>
