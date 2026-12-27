@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-labelledby="title">
+  <title id="title">Server stack with a signal beacon</title>
+  <rect x="1" y="1" width="46" height="46" rx="12" fill="#161B22" stroke="#30363D" stroke-width="2"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">
+    <path d="M4.6 4.6Q8.1 1 13 1H20" stroke="#FFC400" opacity=".75"/>
+    <path d="M28 47H35Q40 47 43.4 43.4" stroke="#38BDF8" opacity=".65"/>
+    <path stroke="#38BDF8" fill="none" d="M24 34H11Q9 34 9 32V26H22M23 30H21M9 20V14Q9 12 11 12H35Q37 12 37 14V20ZM22 16H32"/>
+    <path stroke="#FFC400" fill="none" d="M14 16H16M14 30H16"/>
+    <path stroke="#FF6B1A" fill="none" d="M25 26Q32 20 39 26M28 30Q32 26 36 30"/>
+    <circle cx="32" cy="34" r="1.5" stroke="#FFC400" fill="#FFC400"/>
+  </g>
+</svg>

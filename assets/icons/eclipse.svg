@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-labelledby="title">
+  <title id="title">An eclipse wrapped in a surround field</title>
+  <rect x="1" y="1" width="46" height="46" rx="12" fill="#161B22" stroke="#30363D" stroke-width="2"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">
+    <path d="M4.6 4.6Q8.1 1 13 1H20" stroke="#FFC400" opacity=".75"/>
+    <path d="M28 47H35Q40 47 43.4 43.4" stroke="#38BDF8" opacity=".65"/>
+    <circle cx="24" cy="24" r="11.5" stroke="#FF6B1A" fill="#1B1C1F"/>
+    <path stroke="#FFC400" fill="none" d="M14 18A11.5 11.5 0 0 1 35 21M29 9V14M26.5 11.5H31.5"/>
+    <path stroke="#38BDF8" fill="none" d="M12 23C0 33 16 35 31 28S43 16 35 17M20 27Q24 27 28 25"/>
+    <circle cx="33" cy="27" r="1.4" stroke="#FFC400" fill="#FFC400"/>
+  </g>
+</svg>

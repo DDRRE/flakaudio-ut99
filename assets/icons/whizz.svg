@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-labelledby="title">
+  <title id="title">A near miss passing an ear</title>
+  <rect x="1" y="1" width="46" height="46" rx="12" fill="#161B22" stroke="#30363D" stroke-width="2"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">
+    <path d="M4.6 4.6Q8.1 1 13 1H20" stroke="#FFC400" opacity=".75"/>
+    <path d="M28 47H35Q40 47 43.4 43.4" stroke="#38BDF8" opacity=".65"/>
+    <path stroke="#38BDF8" fill="none" d="M22 27C22 18 36 18 36 27Q36 31 32 33C29 35 31 39 26 39Q22 39 22 35M27 28C27 24 33 26 30 29L27 32"/>
+    <path stroke="#FF6B1A" fill="none" d="M12 10L29 12L10 27M8 18L20 15"/>
+    <path stroke="#FFC400" fill="#FFC400" d="M28 11L34 9Q37 8 40 10L36 13L29 15Z"/>
+  </g>
+</svg>
