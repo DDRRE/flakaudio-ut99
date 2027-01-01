@@ -197,7 +197,7 @@ ServerPackages=FlakAudioServer
 ServerActors=FlakAudioServer.FlakAudioServerActor
 ```
 
-**Running ACE?** Copy `ACEFileList-FlakAudioServer.txt` from the same download into the server's `System` folder and restart. The ready-made list covers BETA 5 and BETA 6 players on every platform. The GPU files in it are always needed. More in the [full guide](docs/SERVER_ADMINS.md).
+**Running ACE?** Copy `ACEFileList-FlakAudioServer.txt` from the same download into the server's `System` folder, add our rows to that file if you already have one, and restart. The ready-made list covers BETA 5 and BETA 6 players on every platform. The GPU files in it are always needed. More in the [full guide](docs/SERVER_ADMINS.md).
 
 | Setting (default) | What it does |
 | --- | --- |
@@ -217,7 +217,7 @@ What the server browser tags mean for what you hear: **`[FlakAudio FULL]`** = fu
 
 Set `bTagServerName=False` to disable automatic tagging. An existing `FlakAudioServer.ini` without `ServerNameTagFull` defaults to `"[FlakAudio FULL]"`.
 
-Server names without the package can also opt in (`FlakAudio` in `ServerName`) or enforce Competitive (`FlakAudio Competitive` in `ServerName`). For custom weapons, map effect classes with `EffectMap[0]="Package.EffectClass=RIFLE"` (or call `ReportShot` on the server). **[Read the full server admin guide](docs/SERVER_ADMINS.md).**
+Without the package, put `FlakAudio` (one word) in `ServerName` to allow full sound or `FlakAudio Competitive` to set Competitive mode. On an ACE server, also save our list under the name that matches your ACE version, for example `ACEFileList-ACEv14g.txt`, or FlakAudio players are kicked ([how to](docs/SERVER_ADMINS.md#without-flakaudioserver)). For custom weapons, map effect classes with `EffectMap[0]="Package.EffectClass=RIFLE"` (or call `ReportShot` on the server). **[Read the full server admin guide](docs/SERVER_ADMINS.md).**
 
 ## Discord and Bug Reports
 

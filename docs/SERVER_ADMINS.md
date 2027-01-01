@@ -15,7 +15,9 @@
    ServerActors=FlakAudioServer.FlakAudioServerActor
    ```
 2. **Add the ACE file list (ACE servers):** copy `ACEFileList-FlakAudioServer.txt` from the download into `System/ACEFileList-FlakAudioServer.txt`. The ready-made list covers BETA 5 and BETA 6 players. If your list also has entries of your own, keep them and add these under the same `# FLAKAUDIO` line. The GPU files (`FLAKAUDIOGPU.DLL` and `FLAKAUDIOGPU.SO`) are **always needed on ACE servers**.
-3. **Restart the server.** ACE reads the list only on a map change or restart, and an empty server does not change maps. With defaults, players keep their chosen quality (even on ACE), hear online Bullet Whizz for all five hitscan weapons, and see `[FlakAudio]` in your server name (or `[FlakAudio FULL]` if you also turn on Full-Range Combat Audio).
+3. **Restart the server.** ACE reads the list only on a map change or restart, and an empty server does not change maps. On an ACE server, the server log must now show `ACE: Reading Additional FileList: ./ACEFileList-FlakAudioServer.txt`. If that line is missing, FlakAudio players are kicked a few seconds after they join: see [where to put the rows](#where-to-put-the-ace-file-list-rows-works-across-ace-releases). With defaults, players keep their chosen quality (even on ACE), hear online Bullet Whizz for all five hitscan weapons, and see `[FlakAudio]` in your server name (or `[FlakAudio FULL]` if you also turn on Full-Range Combat Audio).
+
+**ACE server without this package?** You can allow the full sound by server name alone, but the file list then needs [a different file name](#without-flakaudioserver).
 
 ---
 
@@ -128,19 +130,31 @@ If your server runs `FlakAudioServer`, the easy way is to copy the ready-made `A
 
 - **Multiple platforms or builds:** Keep one `# FLAKAUDIO` header at line 1 and append rows from `files/server-admin/SERVER_ADMIN_ACE.txt` for additional platforms or builds beneath it in the same CRLF file.
 - **Restart the server after you change the list.** ACE reads it only at a map change or a restart, and an empty server does not change its map.
-- ACE loads `System/ACEFileList-FlakAudioServer.txt` automatically when `FlakAudioServer` is in its checked packages list. Verify in the server log after restart.
+- ACE reads `System/ACEFileList-FlakAudioServer.txt` only when `FlakAudioServer` is listed in ACE's `UPackages`, next to ACE's own packages. If that list is empty, set `bAutoConfig=true`. Do not make `FlakAudioServer` the only entry: ACE then kicks players.
+- After the restart, the server log must show `ACE: Reading Additional FileList: ./ACEFileList-FlakAudioServer.txt`.
 - ACE PackageHelper's informational line about `native function 548` (`FastTrace`) in `FlakAudioServer.FlakShotRelay.Deliver` (`RemoteRole=ROLE_None`) is expected and causes no kick. It is a server-only wall check so shots behind walls are never sent to clients, and it never runs on clients.
 - `FLAKAUDIOGPU.DLL` (Windows) and `FLAKAUDIOGPU.SO` (Linux) are **always needed** in the ACE file list on Windows and Linux x64 ACE servers, even if a player joins in Competitive mode or falls back to Original sound or Classic EAX, because the GPU module may already be loaded from an offline session.
 - `FLAKAUDIOPRACTICE.U` belongs to the player package. Keep its row in the list too.
 - `FLAKAUDIOSERVER.U` is needed only if your server runs `FlakAudioServer`.
 - `ACETweakList.txt` needs no rule for FlakAudio.
 
-If your server does **not** run `FlakAudioServer`, paste the release's rows from `files/server-admin/SERVER_ADMIN_ACE.txt` (including `FLAKAUDIOGPU.DLL` and `FLAKAUDIOGPU.SO`) directly into `System/ACEFileList.txt`.
+#### Without `FlakAudioServer`
+
+ACE does not read a file named `ACEFileList-FlakAudioServer.txt` when the package is not installed, and FlakAudio players are kicked. Use the name that matches your ACE version instead:
+
+1. Copy `ACEFileList-FlakAudioServer.txt` from the [FlakAudioServer download][server] into the server's `System` folder and rename the copy. For ACE v14g the name is `ACEFileList-ACEv14g.txt`. The server log shows your version in brackets, for example `[ACEv14g]`.
+2. If a file with that name is already there, do not replace it. Add our rows (without our first line, `# FLAKAUDIO`) to the end of it.
+3. Restart the server. The server log must show `ACE: Reading Additional FileList: ./ACEFileList-ACEv14g.txt`, with your version.
+
+When you update ACE, rename the file to match the new version. ACE before v14g does not read this extra file: update ACE, or paste the rows from `files/server-admin/SERVER_ADMIN_ACE.txt` into `System/ACEFileList.txt`. ACE's automatic update can remove rows from that file.
+
+The list only lets players join. To allow the full sound as well, add `FlakAudio` to the server name, as described next.
 
 ### Server-Name Policy vs Package Policy (ACE Servers)
 
 1. **Server name (no server package needed):**
-   - Include `FlakAudio` anywhere in `ServerName` to allow full sound from the next map:
+   - ACE also needs our file list under the right name: see [Without FlakAudioServer](#without-flakaudioserver).
+   - Include `FlakAudio` (one word) anywhere in `ServerName` to allow full sound from the next map:
      ```ini
      [Engine.GameReplicationInfo]
      ServerName=My Server | FlakAudio
